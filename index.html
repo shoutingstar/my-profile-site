@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이동훈 - 백엔드 개발자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #eff6ff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        nav.navbar-scrolled {
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 그라디언트 텍스트 */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 활성 네비게이션 링크 */
+        .nav-link {
+            color: #0f172a;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-link.active {
+            color: #6366f1;
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #6366f1;
+        }
+
+        /* 카드 스타일 */
+        .card {
+            background: white;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            border: none;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 스킬 뱃지 */
+        .skill-badge {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background: #e0e7ff;
+            transform: scale(1.05);
+        }
+
+        /* 프로젝트 뱃지 */
+        .project-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #eef2ff;
+            border: none;
+            border-radius: 9999px;
+            font-size: 12px;
+            color: #4f46e5;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #eef2ff;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #4f46e5;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* 버튼 스타일 */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid #6366f1;
+            color: #6366f1;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #eef2ff;
+        }
+
+        /* 섹션 배경 (개별 지정) */
+        #hero {
+            background: linear-gradient(135deg, #bfdbfe 0%, #ddd6fe 100%);
+        }
+
+        #about {
+            background: #eff6ff;
+        }
+
+        #skills {
+            background: #dbeafe;
+        }
+
+        #projects {
+            background: #eff6ff;
+        }
+
+        #contact {
+            background: #dbeafe;
+        }
+
+        /* 스크롤 동작 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* Fade-in-up 애니메이션 */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in-up.active {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 이메일 복사 버튼 */
+        .copy-btn {
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        /* Hero 스킬 카드 */
+        .hero-skill-card {
+            background: white;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            border: none;
+            padding: 24px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-skill-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .hero-skill-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .hero-skill-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 반응형 그리드 */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* 모바일 메뉴 */
+        @media (max-width: 768px) {
+            .hero-layout {
+                flex-direction: column;
+            }
+
+            .hero-skills {
+                margin-top: 40px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">LDH</div>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#about" class="nav-link hover:text-indigo-600 transition">About</a></li>
+                <li><a href="#skills" class="nav-link hover:text-indigo-600 transition">Skills</a></li>
+                <li><a href="#projects" class="nav-link hover:text-indigo-600 transition">Projects</a></li>
+                <li><a href="#contact" class="nav-link hover:text-indigo-600 transition">Contact</a></li>
+            </ul>
+            <div class="hidden md:block">
+                <button class="btn-primary px-6 py-2 rounded-full font-semibold text-sm" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+                    연락하기
+                </button>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-24 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="hero-layout grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left: Content -->
+                <div class="fade-in-up">
+                    <p class="text-lg text-slate-600 mb-4">Hello, I'm</p>
+                    <h1 class="text-6xl sm:text-7xl font-bold mb-4 text-slate-900">이동훈</h1>
+                    <p class="text-2xl text-indigo-600 font-semibold mb-2">백엔드 개발자</p>
+                    <p class="text-lg text-slate-600 mb-8">공공기관 프로젝트 경험 · 3년 경력</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <button class="btn-primary px-8 py-3 rounded-lg font-semibold" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })">
+                            프로젝트 보기
+                        </button>
+                        <button class="btn-secondary px-8 py-3 rounded-lg font-semibold" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+                            연락하기
+                        </button>
+                    </div>
+                    <p class="text-slate-600 font-mono">dhljjknd@naver.com</p>
+                </div>
+
+                <!-- Right: Skill Cards -->
+                <div class="hero-skills grid grid-cols-1 gap-6 fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="hero-skill-card">
+                        <div class="text-4xl mb-3">⚙️</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Backend Developer</h3>
+                        <p class="text-sm text-slate-600">Spring · Java</p>
+                    </div>
+                    <div class="hero-skill-card">
+                        <div class="text-4xl mb-3">🌐</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Vue.js Developer</h3>
+                        <p class="text-sm text-slate-600">Vue · JavaScript</p>
+                    </div>
+                    <div class="hero-skill-card">
+                        <div class="text-4xl mb-3">🗄️</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">DB Engineer</h3>
+                        <p class="text-sm text-slate-600">Oracle · PostgreSQL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-12 gradient-text">About</h2>
+
+            <div class="card card-hover p-8 sm:p-12 mb-12 fade-in-up">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="flex justify-center md:justify-start">
+                        <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="border-radius: 50%;">
+                            <circle cx="100" cy="100" r="100" fill="#6366f1"/>
+                            <text x="100" y="115" text-anchor="middle" fill="white" font-size="64" font-family="sans-serif" font-weight="bold">이</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">3년 경력의 백엔드 개발자</h3>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                            공공기관 프로젝트에서 백엔드 개발을 담당한 경험이 있습니다.
+                            Spring/SpringBoot를 주로 사용하여 안정적이고 확장 가능한 시스템을 구축하고 있습니다.
+                            데이터베이스 설계 및 최적화, API 개발 등 다양한 백엔드 업무를 경험했습니다.
+                        </p>
+                        <p class="text-slate-700 leading-relaxed">
+                            사용자 중심의 솔루션을 만들기 위해 지속적으로 학습하고 성장하고 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                <div class="card p-6 text-center fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="text-3xl font-bold gradient-text">3+</div>
+                    <p class="text-sm text-slate-600 mt-2">연차</p>
+                </div>
+                <div class="card p-6 text-center fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="text-3xl font-bold gradient-text">3</div>
+                    <p class="text-sm text-slate-600 mt-2">주요 프로젝트</p>
+                </div>
+                <div class="card p-6 text-center fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="text-3xl font-bold gradient-text">공공</div>
+                    <p class="text-sm text-slate-600 mt-2">기관 경험</p>
+                </div>
+                <div class="card p-6 text-center fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="text-3xl font-bold gradient-text">Full</div>
+                    <p class="text-sm text-slate-600 mt-2">스택</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-12 gradient-text">Skills</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Backend -->
+                <div class="fade-in-up">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Backend</h3>
+                    <div class="space-y-2">
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">Spring</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">SpringBoot</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">JSP</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">Java</span>
+                    </div>
+                </div>
+
+                <!-- Frontend -->
+                <div class="fade-in-up" style="animation-delay: 0.1s;">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Frontend</h3>
+                    <div class="space-y-2">
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">Vue.js</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">JavaScript</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="fade-in-up" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Database</h3>
+                    <div class="space-y-2">
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">Oracle</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">PostgreSQL</span>
+                        <span class="skill-badge block text-center py-3 rounded-lg cursor-pointer">MariaDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-12 gradient-text">Projects</h2>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="card card-hover fade-in-up" style="overflow: hidden;">
+                    <svg width="100%" height="140" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="140" fill="url(#grad1)"/>
+                        <text x="50%" y="65" text-anchor="middle" fill="white" font-size="40">🍽️</text>
+                        <text x="50%" y="105" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="14" font-family="sans-serif">디지털 식품정보 플랫폼</text>
+                    </svg>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="project-badge">공공기관</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">디지털 식품정보 플랫폼 1차</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            식품 정보 시스템 구축 프로젝트에서 백엔드 개발 담당
+                        </p>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-3">기술스택:</p>
+                            <div>
+                                <span class="tech-tag">SpringBoot</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">JSP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card card-hover fade-in-up" style="overflow: hidden; animation-delay: 0.1s;">
+                    <svg width="100%" height="140" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <defs>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="140" fill="url(#grad2)"/>
+                        <text x="50%" y="65" text-anchor="middle" fill="white" font-size="40">📍</text>
+                        <text x="50%" y="105" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="14" font-family="sans-serif">주소지원정보 1차</text>
+                    </svg>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="project-badge">공공기관</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">주소지원정보시스템 고도화 (1차)</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            주소 관련 지원 정보 시스템의 기능 개선 및 고도화 프로젝트
+                        </p>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-3">기술스택:</p>
+                            <div>
+                                <span class="tech-tag">SpringBoot</span>
+                                <span class="tech-tag">Oracle</span>
+                                <span class="tech-tag">Vue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card card-hover fade-in-up" style="overflow: hidden; animation-delay: 0.2s;">
+                    <svg width="100%" height="140" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <defs>
+                            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="140" fill="url(#grad3)"/>
+                        <text x="50%" y="65" text-anchor="middle" fill="white" font-size="40">🗺️</text>
+                        <text x="50%" y="105" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="14" font-family="sans-serif">주소지원정보 2차</text>
+                    </svg>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="project-badge">공공기관</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">주소지원정보시스템 고도화 (2차)</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            주소 지원 시스템 고도화 2단계 - 추가 기능 및 안정성 강화
+                        </p>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-3">기술스택:</p>
+                            <div>
+                                <span class="tech-tag">SpringBoot</span>
+                                <span class="tech-tag">Oracle</span>
+                                <span class="tech-tag">Vue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-6 gradient-text">연락하기</h2>
+            <p class="text-slate-600 mb-8 text-lg">
+                프로젝트나 협업에 대해 말씀하고 싶으신 내용이 있으신가요?
+                아래 이메일로 편하게 연락주세요.
+            </p>
+
+            <div class="card card-hover p-8 fade-in-up">
+                <p class="text-2xl font-mono text-indigo-600 mb-6 font-semibold">dhljjknd@naver.com</p>
+                <button id="copyEmailBtn" class="btn-primary px-8 py-3 rounded-lg font-semibold w-full sm:w-auto">
+                    📋 이메일 복사
+                </button>
+                <p id="copyFeedback" class="text-sm text-green-600 mt-3 hidden font-semibold">
+                    ✓ 클립보드에 복사되었습니다!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-8 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500">
+            <p>&copy; 2024 이동훈. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+
+            lastScrollTop = scrollTop;
+
+            // Update active nav link
+            updateActiveNavLink();
+        });
+
+        // IntersectionObserver for fade-in-up animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Update active navigation link based on scroll position
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let currentSectionId = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+
+                if (window.pageYOffset >= sectionTop - 100) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Email copy functionality
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyFeedback = document.getElementById('copyFeedback');
+        const email = 'dhljjknd@naver.com';
+
+        copyEmailBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(email);
+
+                // Show feedback
+                copyFeedback.classList.remove('hidden');
+                copyEmailBtn.classList.add('copied');
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    copyFeedback.classList.add('hidden');
+                    copyEmailBtn.classList.remove('copied');
+                    copyEmailBtn.textContent = '📋 이메일 복사';
+                }, 2000);
+
+                // Change button text
+                copyEmailBtn.textContent = '✓ 복사됨!';
+            } catch (err) {
+                console.error('Failed to copy:', err);
+                alert('클립보드 복사에 실패했습니다.');
+            }
+        });
+
+        // Mobile menu (placeholder)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            // Mobile menu implementation can be added here
+            alert('모바일 메뉴');
+        });
+
+        // Initialize on load
+        updateActiveNavLink();
+    </script>
+</body>
+</html>
